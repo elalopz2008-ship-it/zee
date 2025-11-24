@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación a Graduación</title>
+
+  <!-- Fuente elegante desde Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f172a;        /* Fondo (azul noche) */
+      --card: #111827;     /* Tarjeta (gris muy oscuro) */
+      --accent: #eab308;   /* Dorado */
+      --text: #e5e7eb;     /* Texto claro */
+      --muted: #9ca3af;    /* Texto secundario */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(1200px 500px at 80% -10%, rgba(234,179,8,0.15), transparent 60%),
+                  linear-gradient(180deg, #0b1324 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+
+    .invite {
+      width: 100%;
+      max-width: 900px;
+      background: linear-gradient(180deg, rgba(234,179,8,0.08), rgba(234,179,8,0.02)),
+                  var(--card);
+      border: 1px solid rgba(234,179,8,0.25);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+
+    .ribbon {
+      background: linear-gradient(90deg, rgba(234,179,8,0.15), rgba(234,179,8,0.35), rgba(234,179,8,0.15));
+      padding: 10px 18px;
+      text-align: center;
+      letter-spacing: 0.18em;
+      font-weight: 600;
+      font-size: 13px;
+      color: #fff7d6;
+      border-bottom: 1px solid rgba(234,179,8,0.35);
+    }
+
+    header {
+      padding: 42px 42px 0 42px;
+      text-align: center;
+    }
+
+    .title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(32px, 6vw, 56px);
+      line-height: 1.12;
+      margin: 0;
+      color: #fff7d6;
+      text-shadow: 0 3px 18px rgba(234,179,8,0.15);
+    }
+
+    .subtitle {
+      margin: 10px 0 18px 0;
+      color: var(--muted);
+      font-size: clamp(14px, 2.7vw, 18px);
+    }
+
+    .divider {
+      width: 160px;
+      height: 2px;
+      margin: 20px auto 0;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      border-radius: 2px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      padding: 34px 42px 42px 42px;
+    }
+
+    @media (max-width: 780px) {
+      .content { grid-template-columns: 1fr; padding: 28px; }
+      header { padding: 28px 28px 0; }
+    }
+
+    .card {
+      background: rgba(17,24,39,0.65);
+      border: 1px solid rgba(234,179,8,0.18);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .block-title {
+      font-weight: 600;
+      color: #fff2c2;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .lede {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(20px, 3.6vw, 28px);
+      line-height: 1.4;
+      color: var(--text);
+      margin: 6px 0 14px 0;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .detail {
+      background: rgba(255,255,255,0.03);
+      border: 1px dashed rgba(234,179,8,0.25);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .detail .label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .detail .value {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .cta {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .cta .note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      background: linear-gradient(180deg, #f2ca3a, #eab308);
+      color: #1f2937;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 14px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+      box-shadow: 0 10px 22px rgba(234,179,8,0.35);
+    }
+
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn:active { transform: translateY(0); filter: brightness(0.98); }
+
+    .seal {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 22px;
+      background:
+        radial-gradient(300px 120px at 50% 0%, rgba(234,179,8,0.10), transparent 50%),
+        rgba(17,24,39,0.65);
+      border: 1px solid rgba(234,179,8,0.18);
+      border-radius: 16px;
+    }
+
+    .emblem {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 2px solid rgba(234,179,8,0.35);
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: radial-gradient(circle at 50% 40%, rgba(234,179,8,0.25), rgba(234,179,8,0.08));
+      box-shadow: inset 0 8px 22px rgba(0,0,0,0.35);
+    }
+
+    .emblem::before,
+    .emblem::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(234,179,8,0.7);
+    }
+    .emblem::before { top: 10px; left: 14px; }
+    .emblem::after { bottom: 10px; right: 14px; }
+
+    .cap {
+      width: 52px;
+      height: 28px;
+      background: #0b1324;
+      border: 2px solid rgba(234,179,8,0.45);
+      border-radius: 6px;
+      position: relative;
+      transform: perspective(100px) rotateX(12deg);
+    }
+    .cap::before {
+      content: "";
+      position: absolute;
+      width: 2px; height: 28px;
+      right: -14px; top: -2px;
+      background: rgba(234,179,8,0.7);
+    }
+    .cap::after {
+      content: "";
+      position: absolute;
+      width: 6px; height: 6px;
+      right: -16px; top: 20px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(234,179,8,0.8);
+    }
+
+    .seal h3 {
+      margin: 14px 0 6px 0;
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      color: #fff7d6;
+    }
+
+    .seal p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 24px 42px 38px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    a.inline {
+      color: #f2ca3a;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(234,179,8,0.45);
+    }
+    a.inline:hover { filter: brightness(1.1); }
+
+  </style>
+</head>
+<body>
+  <main class="invite" role="main" aria-labelledby="titulo">
+    <div class="ribbon">INVITACIÓN OFICIAL</div>
+
+    <header>
+      <h1 class="title" id="titulo">Cena de Graduación</h1>
+      <p class="subtitle">Con gran alegría te invitamos a celebrar este logro académico.</p>
+      <div class="divider" aria-hidden="true"></div>
+    </header>
+
+    <section class="content">
+      <!-- Columna izquierda: mensaje y detalles -->
+      <article class="card">
+        <div class="block-title">Mensaje</div>
+        <p class="lede">
+          La familia de <strong>Alejandra Mariela Garcia López</strong>  <strong></strong>
+          te invita a compartir la emoción de este día especial.
+        </p>
+
+        <div class="details" aria-label="Detalles del evento">
+          <div class="detail">
+            <div class="label">Fecha</div>
+            <div class="value">Viernes, 28 de Noviembre de 2025</div>
+          </div>
+          <div class="detail">
+            <div class="label">Hora</div>
+            <div class="value">4:00 p. m.</div>
+          </div>
+          <div class="detail">
+            <div class="label">Lugar</div>
+            <div class="value">Auditorio Central, El Progreso, Yoro</div>
+          </div>
+          <div class="detail">
+            <div class="label">Código de vestimenta</div>
+            <div class="value">Formal elegante</div>
+          </div>
+        </div>
+
+        <div class="cta">
+  <p class="note">Por favor confirma tu asistencia antes del 26 de Noviembre .</p>
+  <a class="btn" href="sub.html">Confirmar asistencia</a>
+</div>
+      </article>
+
+      <!-- Columna derecha: “sello” decorativo -->
+      <aside class="seal" aria-label="Sello de la promoción">
+        <div class="emblem" aria-hidden="true">
+          <div class="cap" aria-hidden="true"></div>
+        </div>
+        <h3>Clase 2025</h3>
+        <p>“Los sueños se construyen paso a paso.”</p>
+      </aside>
+    </section>
+
+    <footer>
+      Para más información, escribe a
+      <a class="inline" href="mailto:ela.lopz2008@gmail.com">ela.lopz2008@gmail.com</a>
+      o visita nuestro sitio oficial.
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RSVP — Ceremonia de Graduación</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --accent: #eab308;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --ok: #10b981;
+      --warn: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(1200px 500px at 80% -10%, rgba(234,179,8,0.15), transparent 60%),
+                  linear-gradient(180deg, #0b1324 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 800px;
+      background: linear-gradient(180deg, rgba(234,179,8,0.08), rgba(234,179,8,0.02)), var(--card);
+      border: 1px solid rgba(234,179,8,0.25);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+
+    .ribbon {
+      background: linear-gradient(90deg, rgba(234,179,8,0.15), rgba(234,179,8,0.35), rgba(234,179,8,0.15));
+      padding: 10px 18px;
+      text-align: center;
+      letter-spacing: 0.18em;
+      font-weight: 600;
+      font-size: 13px;
+      color: #fff7d6;
+      border-bottom: 1px solid rgba(234,179,8,0.35);
+    }
+
+    header { padding: 40px 40px 0; text-align: center; }
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(30px, 6vw, 48px);
+      margin: 0;
+      color: #fff7d6;
+      text-shadow: 0 3px 18px rgba(234,179,8,0.15);
+    }
+    p.sub { color: var(--muted); margin: 12px 0 20px; }
+
+    .divider {
+      width: 160px; height: 2px; margin: 16px auto 0;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      border-radius: 2px;
+    }
+
+    .content { padding: 30px 40px 40px; }
+
+    form {
+      display: grid;
+      gap: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(234,179,8,0.18);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    label { font-size: 14px; color: var(--muted); }
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(234,179,8,0.22);
+      background: #0b1324;
+      color: var(--text);
+      outline: none;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(234,179,8,0.15);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .hint { font-size: 12px; color: var(--muted); }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    button {
+      appearance: none;
+      border: none;
+      background: linear-gradient(180deg, #f2ca3a, #eab308);
+      color: #1f2937;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
+      box-shadow: 0 10px 22px rgba(234,179,8,0.35);
+    }
+    button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    button:active { transform: translateY(0); filter: brightness(0.98); }
+
+    .back {
+      background: transparent;
+      border: 1px solid rgba(234,179,8,0.35);
+      color: #fff7d6;
+      box-shadow: none;
+    }
+    .note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 12px;
+      display: none;
+    }
+    .status.ok { display: block; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.45); color: #d1fae5; }
+    .status.err { display: block; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.45); color: #ffedd5; }
+
+    footer { padding: 0 40px 32px; text-align: center; color: var(--muted); font-size: 13px; }
+    a.inline { color: #f2ca3a; text-decoration: none; border-bottom: 1px dashed rgba(234,179,8,0.45); }
+    a.inline:hover { filter: brightness(1.1); }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main" aria-labelledby="titulo">
+    <div class="ribbon">CONFIRMACIÓN DE ASISTENCIA</div>
+
+    <header>
+      <h1 id="titulo">Cena de Graduación</h1>
+      <p class="sub">Ayúdanos confirmando tu asistencia.</p>
+      <div class="divider" aria-hidden="true"></div>
+    </header>
+
+    <section class="content">
+      <form id="rsvpForm" aria-label="Formulario de confirmación">
+        <div class="grid-2">
+          <div class="field">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" required placeholder="Ej. Juan Pérez" />
+          </div>
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" required placeholder="tucorreo@ejemplo.com" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="asistencia">¿Asistirás?</label>
+            <select id="asistencia" name="asistencia" required>
+              <option value="">Selecciona una opción</option>
+              <option value="si">Sí, confirmo asistencia</option>
+              <option value="no">No podré asistir</option>
+              <option value="talvez">Tal vez (por confirmar)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="acompanantes">Número de acompañantes</label>
+            <input id="acompanantes" name="acompanantes" type="number" min="0" max="10" value="0" />
+            <span class="hint">Incluye solo personas adicionales a ti.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="comentarios">Comentarios o necesidades especiales</label>
+          <textarea id="comentarios" name="comentarios" rows="4" placeholder="Alérgenos, movilidad, otros detalles"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Enviar confirmación</button>
+          <button type="button" class="back" onclick="history.back()">Volver</button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <p class="note">Tus datos se usarán solo para la organización del evento.</p>
+      </form>
+    </section>
+
+    <footer>
+      ¿Dudas? Escríbenos a
+      <a class="inline" href="mailto:ela.lopz2008@gmail.com">ela.lopz2008@gmail.com</a>.
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById('rsvpForm');
+    const statusEl = document.getElementById('status');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Recoge los datos del formulario
+      const data = new FormData(form);
+      const payload = Object.fromEntries(data.entries());
+
+      // EJEMPLO: Enviar por correo usando mailto (abre el cliente de correo)
+      const subject = encodeURIComponent('RSVP Graduación — ' + (payload.nombre || 'Invitado'));
+      const body = encodeURIComponent(
+        'Nombre: ' + payload.nombre + '\n' +
+        'Correo: ' + payload.email + '\n' +
+        'Asistencia: ' + payload.asistencia + '\n' +
+        'Acompañantes: ' + (payload.acompanantes || '0') + '\n' +
+        'Comentarios: ' + (payload.comentarios || 'N/A')
+      );
+      const mailto = `mailto:confirmaciones@ejemplo.com?subject=${subject}&body=${body}`;
+      
+      // Intento simple: abrir el cliente de correo
+      window.location.href = mailto;
+
+      // Mensaje de estado en la página
+      statusEl.textContent = 'Si tu correo no se abrió, por favor envía los datos a confirmaciones@ejemplo.com.';
+      statusEl.className = 'status warn err';
+    });
+
+    // NOTA:
+    // Para guardar en un servidor, reemplaza lo anterior con fetch() a tu endpoint:
+    // fetch('https://tu-servidor.com/api/rsvp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    //   .then(() => { statusEl.textContent = 'Confirmación enviada. ¡Gracias!'; statusEl.className = 'status ok'; })
+    //   .catch(() => { statusEl.textContent = 'Hubo un problema. Intenta nuevamente.'; statusEl.className = 'status err'; });
+  </script>
+</body>
+</html>
